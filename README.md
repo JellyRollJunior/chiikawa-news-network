@@ -109,30 +109,6 @@
 | cors                                                       | server origin enforcement      |
 | dotenv                                                     | environment variables          |
 
-## Learning Outcomes
-
-- Interaction
-    - Testing on an actual mobile device! (broadcasting server & client through my WiFi signal)
-
-- Backend
-    - Open connections with sockets for realtime messaging
-    - Pagination: Implement cursor based pagination for retrieving posts
-    - Prisma CASE Statement: Prisma doesn't support CASE statement so I jerry rigged one to implement a hasLiked field for posts
-    - Storing files (post media, profile pictures) remotely on supabase
-    - Running scripts on server startup (seeding public chats, guest account)
-    - CORS limiting which clients can make server requests
-
-- Frontend
-    - Executing code on scrolling to bottom on component
-    - Learning sentinel pattern with IntersectionObserver API for infinite scrolling
-    - Revisiting how stacking contexts work
-    - Implementing API handler to handle boilerplate isLoading and error catching on API request
-    - Implementing elegant responsive designs (layouts that shift on screen breakpoints vs mobile -> render this, desktop -> render that)
-
-### Retrospective aka yapping
-
-This project solidifies my decision to become a web developer. This site design went through 5+ iterations before I settled on a theme. This was truly a labor of love. I am really really proud of my site styling and of the UserInfo grid styling (Desktop/Mobile same components but changing grid values). On the server, I'm really glad I got real-time messaging and pagination to work as well. I hope fellow chiikawa enjoyers can appreciate it as well.
-
 ## Start commands
 
 ```bash
@@ -217,29 +193,3 @@ VITE_GIPHY_API_KEY
         - /chat/:chatId/messages -> returns chat messages
     - Fix: Inject env variables only once at entry point
     - path aliasing
-
-## Known Issues
-
-## Potential Improvements
-
-- document client routes!
-
-## Big Bug Documentation
-
-1. Requesting new posts continuously on PostFeed
-    - Root Cause:
-        - Scrollable mounts with intersection observer and an empty list
-        - Sentinel is immediately visible in viewport due to empty list which triggers fetchNextPosts
-        - fetchNextPosts updates states in usePosts
-        - PostFeed and Scrollable is rerendered due to state change in usePosts
-        - Rerender recreates instance of fetchNextPosts passed to Scrollable as onScrollToBottom
-        - Scrollable's useEffect has [onScrollToBottom] dependency. Recreating fetchNextPosts triggers intersection observer cleanup and recreation
-        - Recreated intersection observer fires immediately again due to empty list
-        - Repeat
-    - Solution:
-        - Make onReachBottom function stable
-        - Stop observer from recreating by removing dependency from useEffect
-        - Disable API call in fetchNextPosts when loading posts
-            - useRef for synchronous loading value
-2. Node 20+ no longer supports named imports from CommonJS modules causing previously working builds to fail
-    - Took a very long time to figure out WHY previous working builds were suddenly failing... Yikes

@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { useNavigate, useParams, Link } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { ChatsContext } from '@/features/chats/providers/ChatsProvider.jsx';
 import { CurrentContext } from '@/features/auth/providers/CurrentProvider.jsx';
 import { useJoinRoom } from '@/features/chats/hooks/useJoinRoom.js';
