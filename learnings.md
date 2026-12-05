@@ -4,7 +4,7 @@
     - Socket io provides a two way connection
     - REST does not support client of changes notification natively
     - Real-time updates matter more than guaranteed delivery, so an occasional dropped message is acceptable
-- how serverside file upload pipeline works
+- File upload pipeline
     - Extract media from request
         - Using Multer: middleware for handling multipart/form-data (format used to upload files)
         - Filter by mime type
@@ -12,15 +12,18 @@
         - Using Sharp: image processing library image processing
         - resize image & convert to webp
     - Upload to Supabase
-- how my pagination works
+- Pagination works
     - Request /posts from server
     - Set query params for cursor (postId) and limit (num posts to retrieve)
     - Then Prisma handles pagination natively given the above
-- hasLiked jerry rig how does it work. why not use queryRaw?
+- hasLiked jerry rig. why not use queryRaw?
     - Workaround for lack of conditional logic in Prisma queries
     - User requests posts -> for each post -> Post likers -> if includes User Id, select current userId in likers, else select none -> format returned prisma data into hasLiked
     - QueryRaw tradeoffs
         - post fetching combines cursor pagination, follow filters, counts and relations. Raw SQL would mean losing Prisma-derived types and hand-writing result types and mapping for one boolean
+
+## Bug explanations
+
 - infinite fetch loop
     - Observer is created with an empty list, so the sentinel is visible and it fires fetchNextPosts immediately
     - fetchNextPosts updates state in usePosts, which re-renders and creates a new fetchNextPosts
